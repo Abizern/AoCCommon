@@ -8,7 +8,7 @@ Mostly this is just Parsing with some grid and number theory helpers
 To use the `AoCCommon` library in a SwiftPM project, add the following line to the dependencies in your `Package.swift` file:
 
 ```swift
-.package(url: "https://github.com/Abizern/AoCCommon", "0.1.0" ..< "0.2.0"),
+.package(url: "https://github.com/Abizern/AoCCommon", "0.3.0" ..< "0.4.0"),
 ```
 
 This will define a dependency up to the next minor version.
