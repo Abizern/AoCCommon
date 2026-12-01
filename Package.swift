@@ -1,4 +1,4 @@
-// swift-tools-version: 6.2
+// swift-tools-version: 6.4
 
 import PackageDescription
 
@@ -9,7 +9,7 @@ let dependencies: [Target.Dependency] = [
 
 let package = Package(
   name: "AoCCommon",
-  platforms: [.macOS(.v15), .iOS(.v26), .tvOS(.v26), .watchOS(.v26)],
+  platforms: [.macOS(.v27), .iOS(.v27), .tvOS(.v27), .watchOS(.v27)],
   products: [
     .library(
       name: "AoCCommon",
@@ -18,13 +18,13 @@ let package = Package(
   ],
   dependencies: [
     .package(
-      url: "https://github.com/pointfreeco/swift-parsing", "0.14.1" ..< "0.15.0",
+      url: "https://github.com/pointfreeco/swift-parsing", "0.15.3" ..< "0.16.0",
     ),
     .package(
-      url: "https://github.com/apple/swift-collections.git", "1.3.0" ..< "1.4.0",
+      url: "https://github.com/apple/swift-collections.git", from: "1.7.0",
     ),
     .package(
-      url: "https://github.com/apple/swift-docc-plugin", from: "1.4.0",
+      url: "https://github.com/apple/swift-docc-plugin", from: "1.5.0",
     ),
   ],
   targets: [
@@ -34,7 +34,10 @@ let package = Package(
     ),
     .testTarget(
       name: "AoCCommonTests",
-      dependencies: ["AoCCommon"],
+      dependencies: [
+        "AoCCommon",
+        .product(name: "Parsing", package: "swift-parsing"),
+      ],
     ),
   ],
 )

@@ -1,4 +1,5 @@
 import AoCCommon
+import Parsing
 import Testing
 
 @Suite("Test NumberPair")

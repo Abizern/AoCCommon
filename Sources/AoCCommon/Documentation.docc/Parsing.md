@@ -3,14 +3,12 @@
 Common parsers for the input strings in Advent of Code problems
 
 Parsing is mainly provided through the [swift-parsing](https://swiftpackageindex.com/pointfreeco/swift-parsing) libary.
-This is re-exported so there is no need to declare the import at the call site.
+It is not re-exported: add `import Parsing` (and a dependency on the `Parsing` product) when composing parsers directly. The `String` extensions below need only `import AoCCommon`.
 
 The smaller parsers provided can be used to compose more custom parsers when needed, but more common inputs are parsed 
 through extensions on `String`, and these should be preferred
 
 ## Topics
-
-Can I put text in here 
 
 ### Number Parsers
 - ``NumberPair``
