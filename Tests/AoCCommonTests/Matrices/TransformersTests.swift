@@ -1,11 +1,10 @@
 import Testing
-
 @testable import AoCCommon
 
 @Suite("Matrix transposition")
 struct TranspositionTests {
-  @Test("Transpose a matrix in row-major order")
-  func transposeMatrixInRowMajorOrder() {
+  @Test
+  func `Transpose a matrix in row-major order`() {
     let input: [[Int]] = [
       [1, 2, 3],
       [4, 5, 6],
@@ -23,8 +22,8 @@ struct TranspositionTests {
 
 @Suite("Matrix rotation")
 struct RotationTests {
-  @Test("Rotate clockwise")
-  func rotateClockwise() {
+  @Test
+  func `Rotate clockwise`() {
     let input: [[Int]] = [
       [1, 2, 3],
       [4, 5, 6],
@@ -41,8 +40,8 @@ struct RotationTests {
 
 @Suite("Matrix flipping")
 struct FlippingTests {
-  @Test("Flip vertically")
-  func flipMatrixVertically() {
+  @Test
+  func `Flip vertically`() {
     let input: [[Int]] = [
       [1, 2, 3],
       [4, 5, 6],

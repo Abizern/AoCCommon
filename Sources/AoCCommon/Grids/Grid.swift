@@ -11,7 +11,7 @@ import Foundation
 ///
 /// Elements must conform to `Comparable`, since this is typically required
 /// at the call site.
-public struct Grid<Element: Comparable>: Sendable where Element: Sendable {
+public struct Grid<Element: Comparable & Sendable>: Sendable {
   /// The underlying storage for the grid.
   ///
   /// Each inner array represents a row. All rows are guaranteed to have the
@@ -59,7 +59,7 @@ public struct Grid<Element: Comparable>: Sendable where Element: Sendable {
 
 extension Grid: Equatable {}
 
-// Validity
+/// Validity
 public extension Grid {
   /// Returns `true` if the given row index is within the grid's bounds.
   ///
@@ -100,7 +100,7 @@ public extension Grid {
   }
 }
 
-// Element Accessors
+/// Element Accessors
 public extension Grid {
   /// Returns the element at the given cell, if it exists.
   ///
@@ -123,7 +123,7 @@ public extension Grid {
   }
 }
 
-// Neighbours
+/// Neighbours
 public extension Grid {
   /// Returns the orthogonally adjacent neighbours of a cell that lie within the grid.
   ///
@@ -168,7 +168,7 @@ public extension Grid {
   }
 }
 
-// Filtering
+/// Filtering
 public extension Grid {
   /// Returns a set of `Cell`s whose values satisfy the given predicate.
   ///
@@ -190,7 +190,7 @@ public extension Grid {
   }
 }
 
-// Lazy Sequences
+/// Lazy Sequences
 public extension Grid {
   /// A lazy sequence of all rows in the grid.
   ///
@@ -213,7 +213,7 @@ public extension Grid {
   }
 }
 
-// Subscripts
+/// Subscripts
 public extension Grid {
   /// Returns the element at a given row and column, if it exists.
   ///
@@ -273,7 +273,7 @@ extension Grid: CustomStringConvertible where Element: CustomStringConvertible {
   }
 }
 
-// Mapping
+/// Mapping
 public extension Grid {
   /// Returns a new `Grid` by applying `transform` to every element,
   /// preserving the original grid's shape.
@@ -281,11 +281,9 @@ public extension Grid {
   /// - Parameter transform: A closure that transforms each element.
   /// - Returns: A `Grid<NewElement>` with the same dimensions.
   @inlinable
-  func mapGrid<NewElement>(
+  func mapGrid<NewElement: Comparable & Sendable>(
     _ transform: (Element) throws -> NewElement,
-  ) rethrows -> Grid<NewElement>
-    where NewElement: Comparable & Sendable
-  {
+  ) rethrows -> Grid<NewElement> {
     var newRows: [[NewElement]] = []
     newRows.reserveCapacity(height)
 

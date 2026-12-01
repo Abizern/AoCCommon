@@ -3,36 +3,36 @@ import Testing
 
 @Suite("Cell Tests")
 struct CellTests {
-  @Test("Initialise with row and column")
-  func initialisersRC() {
+  @Test
+  func `Initialise with row and column`() {
     let cell = Cell(1, 2)
     #expect(cell.row == 1)
     #expect(cell.col == 2)
   }
 
-  @Test("Initialise with pair")
-  func initialisersTuple() {
+  @Test
+  func `Initialise with pair`() {
     let cell = Cell((1, 2))
     #expect(cell.row == 1)
     #expect(cell.col == 2)
   }
 
-  @Test("Manhattan Distance")
-  func manhattanDistance() {
+  @Test
+  func `Manhattan Distance`() {
     let from = Cell(1, 2)
     let to = Cell(3, 4)
     #expect(from.manhattanDistance(to) == 4)
     #expect(from.manhattanDistance(from) == 0)
   }
 
-  @Test("Description")
-  func description() {
+  @Test
+  func `Description`() {
     let cell = Cell(1, 3)
     #expect(cell.description == "(1, 3)")
   }
 
-  @Test("Orthogonal Neighbours")
-  func orthogonalNeighbours() {
+  @Test
+  func `Orthogonal Neighbours`() {
     let cell = Cell(1, 2)
     let neighbours = cell.orthogonalNeighbours()
     let expected: Set<Cell> = [Cell(0, 2), Cell(1, 1), Cell(1, 3), Cell(2, 2)]
@@ -40,8 +40,8 @@ struct CellTests {
     #expect(neighbours == expected)
   }
 
-  @Test("Diagonal neighbours")
-  func diagonalNeighbours() {
+  @Test
+  func `Diagonal neighbours`() {
     let cell = Cell(1, 2)
     let neighbours = cell.diagonalNeighbours()
     let expected: Set<Cell> = [Cell(0, 1), Cell(0, 3), Cell(2, 1), Cell(2, 3)]
@@ -49,8 +49,8 @@ struct CellTests {
     #expect(neighbours == expected)
   }
 
-  @Test("Neighbours")
-  func neighbours() {
+  @Test
+  func `Neighbours`() {
     let cell = Cell(1, 2)
     let neighbours = cell.neighbours()
     let expected: Set<Cell> = [
@@ -60,8 +60,8 @@ struct CellTests {
     #expect(neighbours == expected)
   }
 
-  @Test("Specific neighbours")
-  func specificNeighbours() {
+  @Test
+  func `Specific neighbours`() {
     let cell = Cell(1, 2)
     let offsets: [Cell.Offset] = [.up, .bottomLeft]
     let neighbours = cell.offsets(by: offsets)

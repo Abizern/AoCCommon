@@ -4,21 +4,21 @@ import Testing
 
 @Suite("Test NumberPair")
 struct NumberPairTests {
-  @Test("Default separates on commas")
-  func defaultSeparator() throws {
+  @Test
+  func `Default separates on commas`() throws {
     let str = "1,2"
     try #expect(NumberPair().parse(str) == (1, 2))
   }
 
-  @Test("Use a space separator")
-  func spaceSeparator() throws {
+  @Test
+  func `Use a space separator`() throws {
     let str = "1 2"
     let parser = NumberPair(separator: " ")
     try #expect(parser.parse(str) == (1, 2))
   }
 
-  @Test("Transform the tuples")
-  func transform() throws {
+  @Test
+  func `Transform the tuples`() throws {
     let str = "1 2"
     let parser = NumberPair(separator: " ") { a, b -> Int in
       a + b
@@ -26,8 +26,8 @@ struct NumberPairTests {
     try #expect(parser.parse(str) == 3)
   }
 
-  @Test("Multiple Lines")
-  func multipleLines() throws {
+  @Test
+  func `Multiple Lines`() throws {
     let str =
       """
       1,2
@@ -49,8 +49,8 @@ struct NumberPairTests {
 
 @Suite("Test NumberPairs")
 struct NumberPairsTests {
-  @Test("Default separates on commas")
-  func defaultSeparator() throws {
+  @Test
+  func `default separator`() throws {
     let str =
       """
       1,2
@@ -64,22 +64,22 @@ struct NumberPairsTests {
 
 @Suite("Test NumberLine")
 struct NumberLineTests {
-  @Test("Default separats on commas")
-  func defaultSeparator() throws {
+  @Test
+  func `Default separats on commas`() throws {
     let str = "1,2,3,4"
     let parsed = try NumberLine().parse(str)
     #expect(parsed == [1, 2, 3, 4])
   }
 
-  @Test("Separate on spaces")
-  func spacesSeparator() throws {
+  @Test
+  func `Separate on spaces`() throws {
     let str = "1 2 3 4"
     let parsed = try NumberLine(separator: " ").parse(str)
     #expect(parsed == [1, 2, 3, 4])
   }
 
-  @Test("Transformer")
-  func transformer() throws {
+  @Test
+  func `Transformer`() throws {
     let str = "1 2 3 4"
     let parsed = try NumberLine(separator: " ") {
       $0 * 2
@@ -90,7 +90,7 @@ struct NumberLineTests {
 
 @Suite("Test NumberLines")
 struct NumberrLinesTests {
-  @Test("Default separates on commas")
+  @Test
   func defaultSeparator() throws {
     let str =
       """
@@ -105,15 +105,15 @@ struct NumberrLinesTests {
 
 @Suite("SingleDigitLineParser Test")
 struct SingleDightLineParserTests {
-  @Test("Parse a single line")
-  func parseSingleLine() throws {
+  @Test
+  func `Parse a single line`() throws {
     let str = "123"
     let parsed = try SingleDigitLineParser().parse(str)
     #expect(parsed == [1, 2, 3])
   }
 
-  @Test("Transform")
-  func transform() throws {
+  @Test
+  func `Transform`() throws {
     let str = "123"
     let parser = SingleDigitLineParser { $0 * 2 }
     #expect(try parser.parse(str) == [2, 4, 6])
@@ -122,8 +122,8 @@ struct SingleDightLineParserTests {
 
 @Suite("SingleDigitLinesParser Test")
 struct SingleDightLinesParserTests {
-  @Test("Parse a single line")
-  func parseSingleLine() throws {
+  @Test
+  func `parse single line`() throws {
     let str =
       """
       123
@@ -136,7 +136,7 @@ struct SingleDightLinesParserTests {
     #expect(parsed[2] == [7, 8, 9])
   }
 
-  @Test("Transform")
+  @Test
   func transform() throws {
     let str =
       """
@@ -152,15 +152,15 @@ struct SingleDightLinesParserTests {
 
 @Suite("Parsing Number ranges")
 struct NumberRangeParserTests {
-  @Test("Parse a single range")
-  func parseRange() throws {
+  @Test
+  func `Parse a single range`() throws {
     let str = "124-126"
     let parsed = try NumberRange().parse(str)
     #expect(parsed == (124, 126))
   }
 
-  @Test("Parse a line of number ranges")
-  func parseRanges() throws {
+  @Test
+  func `Parse a line of number ranges`() throws {
     let str = "124-126,82-99,1111-536854"
     let parsed = try NumberRanges().parse(str)
     #expect(parsed.count == 3)
@@ -169,12 +169,51 @@ struct NumberRangeParserTests {
     #expect(parsed[2] == (1111, 536_854))
   }
 
-  @Test("Parse multiple number ranges on a line")
-  func multipleRangesOnALine() throws {
+  @Test
+  func `Parse multiple number ranges on a line`() throws {
     let str = "1-2\n3-4"
     let parsed = try NumberRangeLines().parse(str)
     #expect(parsed.count == 2)
     #expect(parsed[0] == (1, 2))
     #expect(parsed[1] == (3, 4))
+  }
+}
+
+@Suite("Test NumberList")
+struct NumberListTests {
+  @Test
+  func `Parses one number per line`() throws {
+    let str =
+      """
+      199
+      -200
+      208
+      """
+    try #expect(NumberList().parse(str) == [199, -200, 208])
+  }
+
+  @Test
+  func `Accepts a trailing newline`() throws {
+    try #expect(NumberList().parse("1\n2\n") == [1, 2])
+  }
+
+  @Test
+  func `Transforms each number`() throws {
+    let parser = NumberList { $0 * 2 }
+    try #expect(parser.parse("1\n2\n3") == [2, 4, 6])
+  }
+
+  @Test
+  func `Fails on a line with more than one number`() {
+    #expect(throws: (any Error).self) {
+      try NumberList().parse("1\n2 3\n4")
+    }
+  }
+
+  @Test
+  func `Fails on a blank line in the middle`() {
+    #expect(throws: (any Error).self) {
+      try NumberList().parse("1\n\n2")
+    }
   }
 }

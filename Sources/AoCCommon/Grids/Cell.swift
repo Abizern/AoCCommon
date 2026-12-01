@@ -45,7 +45,7 @@ public struct Cell: Hashable, Sendable {
   public static let origin = Cell(0, 0)
 }
 
-// Offsets
+/// Offsets
 public extension Cell {
   /// Returns a new cell by applying the given offset to this cell.
   ///
@@ -134,7 +134,7 @@ public extension Cell {
   }
 }
 
-// Offsets
+/// Offsets
 public extension Cell {
   /// A directional offset in a 2D grid, relative to a cell.
   ///
@@ -160,10 +160,14 @@ public extension Cell {
     case bottomRight
 
     /// The four orthogonal directions: up, down, left, and right.
-    public static var orthogonal: [Offset] { [.up, .down, .left, .right] }
+    public static var orthogonal: [Offset] {
+      [.up, .down, .left, .right]
+    }
 
     /// The four diagonal directions: top-left, top-right, bottom-left, bottom-right.
-    public static var diagonal: [Offset] { [.topLeft, .topRight, .bottomLeft, .bottomRight] }
+    public static var diagonal: [Offset] {
+      [.topLeft, .topRight, .bottomLeft, .bottomRight]
+    }
   }
 }
 

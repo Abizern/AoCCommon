@@ -15,6 +15,7 @@ through extensions on `String`, and these should be preferred
 - ``NumberPairs``
 - ``NumberLine``
 - ``NumberLines``
+- ``NumberList``
 
 ### Digit Parsers
 - ``SingleDigitLineParser``
@@ -32,4 +33,5 @@ through extensions on `String`, and these should be preferred
 - ``Swift/String/lines()``
 - ``Swift/String/characterLines()``
 - ``Swift/String/numberRanges()``
+- ``Swift/String/numbers()``
 

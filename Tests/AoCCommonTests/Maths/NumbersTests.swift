@@ -1,11 +1,10 @@
-import Testing
-
 import AoCCommon
+import Testing
 
 @Suite("GCD Extended")
 struct ExtendedEuclid {
   @Test(
-    "GCDExtended, parameterised", arguments: [
+    arguments: [
       (30, 12, 6), // Basic
       (42, 0, 42),
       (15, 15, 15),
@@ -18,7 +17,7 @@ struct ExtendedEuclid {
       (81, 9, 9),
     ],
   )
-  func extendedEuclidTests(inputs: (Int, Int, Int)) {
+  func `GCDExtended, parameterised`(inputs: (Int, Int, Int)) {
     let (a, b, expected) = inputs
     let (gcd, x, y) = extendedEuclid(a, b)
     #expect(gcd == expected)
@@ -28,7 +27,7 @@ struct ExtendedEuclid {
 
 @Suite("Bubble Digits")
 struct BubbleDigits {
-  @Test("Bubble small number", arguments: [
+  @Test(arguments: [
     ([9, 8, 7, 6, 5, 4, 3, 2, 1, 1, 1, 1, 1, 1, 1], 2, [9, 8]),
     ([8, 1, 8, 1, 8, 1, 9, 1, 1, 1, 1, 2, 1, 1, 1], 2, [9, 2]),
     ([9, 8, 7, 6, 5, 4, 3, 2, 1, 1, 1, 1, 1, 1, 1], 12, [9, 8, 7, 6, 5, 4, 3, 2, 1, 1, 1, 1]),
@@ -36,7 +35,7 @@ struct BubbleDigits {
     ([2, 3, 4, 2, 3, 4, 2, 3, 4, 2, 3, 4, 2, 7, 8], 12, [4, 3, 4, 2, 3, 4, 2, 3, 4, 2, 7, 8]),
     ([8, 1, 8, 1, 8, 1, 9, 1, 1, 1, 1, 2, 1, 1, 1], 12, [8, 8, 8, 9, 1, 1, 1, 1, 2, 1, 1, 1]),
   ])
-  func bubbleDigitsTests(input: ([Int], Int, [Int])) {
+  func `Bubble small number`(input: ([Int], Int, [Int])) {
     let (inputList, length, expected) = input
     #expect(bubbleDigits(inputList, length: length) == expected)
   }
@@ -44,12 +43,12 @@ struct BubbleDigits {
 
 @Suite("Extensions on Array")
 struct ArrayExtensions {
-  @Test("Array.toInt()", arguments: [
+  @Test(arguments: [
     ([], 0),
     ([0], 0),
     ([1, 2, 3], 123),
   ])
-  func testToInt(input: ([Int], Int)) async throws {
+  func `Array.toInt()`(input: ([Int], Int)) {
     let (list, expected) = input
     #expect(list.toInt() == expected)
   }

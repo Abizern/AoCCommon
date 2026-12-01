@@ -38,7 +38,9 @@ public func iterateUntilStable<T: Equatable>(
 
   for _ in 0 ..< maxIterations {
     let next = step(current)
-    if next == current { break }
+    if next == current {
+      break
+    }
     result.append(next)
     current = next
   }

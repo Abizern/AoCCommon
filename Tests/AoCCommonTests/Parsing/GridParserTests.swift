@@ -3,8 +3,8 @@ import Testing
 
 @Suite("Grid Parser Tests")
 struct GridParserTests {
-  @Test("SingleDigitGridParser")
-  func singleDigitGridParser() throws {
+  @Test
+  func `single digit grid parser`() throws {
     let input =
       """
       123

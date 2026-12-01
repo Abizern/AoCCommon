@@ -1,17 +1,16 @@
 import Testing
-
 @testable import AoCCommon
 
 @Suite("Merge a Sequence of ranges")
 struct MergeRangesTests {
-  @Test("Non overlapping sequence unchanged")
-  func nonOverlappingRangesUnchanged() {
+  @Test
+  func `Non overlapping sequence unchanged`() {
     let sequence: [ClosedRange<Int>] = [3 ... 5, 6 ... 10]
     #expect(sequence.merged() == sequence)
   }
 
-  @Test("Overlapping ranges are merged")
-  func overlappingRangesMerged() {
+  @Test
+  func `Overlapping ranges are merged`() {
     let sequence: [ClosedRange<Int>] = [
       3 ... 5,
       10 ... 14,

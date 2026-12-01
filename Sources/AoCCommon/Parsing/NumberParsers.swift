@@ -346,3 +346,48 @@ public struct SingleDigitLinesParser<V>: Parser {
     }
   }
 }
+
+/// A parser for a list of numbers, one per line.
+///
+/// Each line must contain a single (optionally signed) decimal integer, and
+/// lines are separated by newlines (`"\n"`). A trailing newline at the end of
+/// the input, as found in most Advent of Code input files, is accepted. Each
+/// parsed `Int` is mapped into the generic output type `V` via the `transform`
+/// closure.
+///
+/// For example, with the default configuration, the input:
+///
+/// ```text
+/// 199
+/// -200
+/// 208
+/// ```
+///
+/// is parsed as `[199, -200, 208]` (or `[V]` after transformation).
+public struct NumberList<V>: Parser {
+  /// The transform applied to each parsed integer.
+  @usableFromInline
+  let transform: (Int) -> V
+
+  /// Creates a parser for newline-separated integers.
+  ///
+  /// - Parameter transform: A closure that converts each parsed `Int` into
+  ///                        `V`. By default this is the identity and
+  ///                        `V == Int`.
+  @inlinable
+  public init(transform: @escaping (Int) -> V = { $0 }) {
+    self.transform = transform
+  }
+
+  @inlinable
+  public var body: some Parser<Substring, [V]> {
+    Many {
+      Int.parser().map(transform)
+    } separator: {
+      "\n"
+    } terminator: {
+      Whitespace(.vertical)
+      End()
+    }
+  }
+}

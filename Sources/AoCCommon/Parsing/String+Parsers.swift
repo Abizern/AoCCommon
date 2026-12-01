@@ -68,4 +68,21 @@ public extension String {
   func numberRanges() throws -> [(Int, Int)] {
     try NumberRanges().parse(self)
   }
+
+  /// Parses the string into an array of integers, one per line.
+  ///
+  /// A common input pattern is a list of numbers with one number on each line.
+  /// Numbers may be negative, and a trailing newline is accepted.
+  ///
+  /// For example, given the input:
+  /// ```swift
+  /// try "1\n-2\n3\n".numbers() // -> [1, -2, 3]
+  /// ```
+  ///
+  /// - Returns: An array of `Int`, one for each line in the input.
+  /// - Throws: A parsing error if any line is not a single integer.
+  @inlinable
+  func numbers() throws -> [Int] {
+    try NumberList().parse(self)
+  }
 }

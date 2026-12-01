@@ -3,8 +3,8 @@ import Testing
 
 @Suite("Grid initialiser")
 struct GridInitialiserTests {
-  @Test("Can initialise a grid with an array of arrays")
-  func initialiser() {
+  @Test
+  func `Can initialise a grid with an array of arrays`() {
     let rows = [[1, 2], [3, 4]]
     let grid = Grid(rows: rows)
     #expect(grid.width == 2)
@@ -20,8 +20,8 @@ struct GridAccessorsTests {
     [7, 8, 9],
   ])
 
-  @Test("Subscripts")
-  func subscripts() {
+  @Test
+  func `Subscripts`() {
     let grid = Grid(rows: [[1, 2], [3, 4]])
     #expect(grid.row(0) == [1, 2])
     #expect(grid.row(1) == [3, 4])
@@ -33,8 +33,8 @@ struct GridAccessorsTests {
     #expect(grid[Cell(2, 2)] == nil)
   }
 
-  @Test("Positional validations")
-  func positionalValidations() {
+  @Test
+  func `Positional validations`() {
     let grid = Grid(rows: [[1, 2], [3, 4]])
     #expect(grid.isValidRow(0))
     #expect(grid.isValidRow(1))
@@ -48,8 +48,8 @@ struct GridAccessorsTests {
     #expect(grid.isValid(0, 2) == false)
   }
 
-  @Test("Positional validations using cells")
-  func positionalValidationsUsingCells() {
+  @Test
+  func `Positional validations using cells`() {
     let grid = Grid(rows: [[1, 2], [3, 4]])
     let validPositions = [(0, 0), (1, 1)].map(Cell.init)
     let invalidPositions = [(2, 0), (0, 2)].map(Cell.init)
@@ -57,8 +57,8 @@ struct GridAccessorsTests {
     #expect(invalidPositions.allSatisfy { !grid.isValid($0) })
   }
 
-  @Test("Element accessors")
-  func elementAccessors() {
+  @Test
+  func `Element accessors`() {
     let grid = Grid(rows: [[1, 2], [3, 4]])
     #expect(grid.element(Cell(0, 0)) == 1)
     #expect(grid.element(Cell(1, 1)) == 4)
@@ -66,8 +66,8 @@ struct GridAccessorsTests {
     #expect(grid.element(Cell(0, 2)) == nil)
   }
 
-  @Test("Find element")
-  func findElement() {
+  @Test
+  func `Find element`() {
     #expect(grid.firstCell(for: 2) == Cell(0, 1))
     #expect(grid.firstCell(for: 10) == nil)
   }
@@ -81,8 +81,8 @@ struct GridNeighbours {
     [7, 8, 9],
   ])
 
-  @Test("Cell based neighbours")
-  func cellBasedNeighbours() {
+  @Test
+  func `Cell based neighbours`() {
     let cell = Cell(1, 1)
     let allNeighbours = cell.neighbours()
     let orthogonalNeighbours = cell.orthogonalNeighbours()
@@ -92,16 +92,16 @@ struct GridNeighbours {
     #expect(grid.diagonalNeighbours(cell) == diagonalNeighgbours)
   }
 
-  @Test("Cell bassed neighbours in a corner")
-  func cellBasedNeighboursCorner() {
+  @Test
+  func `Cell bassed neighbours in a corner`() {
     let cell = Cell(0, 0)
     #expect(grid.neighbours(cell).count == 3)
     #expect(grid.orthogonalNeighbours(cell).count == 2)
     #expect(grid.diagonalNeighbours(cell).count == 1)
   }
 
-  @Test("Cell based neighbours on a side")
-  func cellBasedNeighboursSide() {
+  @Test
+  func `Cell based neighbours on a side`() {
     let cell = Cell(1, 0)
     #expect(grid.neighbours(cell).count == 5)
     #expect(grid.orthogonalNeighbours(cell).count == 3)
@@ -117,15 +117,15 @@ struct GridLazyAccessorTests {
     [7, 8, 9],
   ])
 
-  @Test("Lazy rows")
-  func lazyRows() {
+  @Test
+  func `Lazy rows`() {
     for (r, row) in grid.rows.enumerated() {
       #expect(row == grid.row(r))
     }
   }
 
-  @Test("Lazy columns")
-  func lazyColumns() {
+  @Test
+  func `Lazy columns`() {
     var newArray = [[Int]]()
     for column in grid.cols {
       newArray.append(column)
@@ -143,16 +143,16 @@ struct GridFilterTests {
     [7, 8, 9],
   ])
 
-  @Test("Filter even numbers returns correct cells")
-  func filterEvens() {
+  @Test
+  func `Filter even numbers returns correct cells`() {
     let cells = grid.cells { $0 % 2 == 0 }
     let expected: Set<Cell> = [Cell(0, 1), Cell(1, 0), Cell(1, 2), Cell(2, 1)]
     #expect(cells == expected)
     #expect(cells.count == expected.count)
   }
 
-  @Test("Filter with no matches returns empty")
-  func filterNoMatches() {
+  @Test
+  func `Filter with no matches returns empty`() {
     let cells = grid.cells { _ in false }
     #expect(cells.isEmpty)
   }
@@ -160,8 +160,8 @@ struct GridFilterTests {
 
 @Suite("Grid Description")
 struct GridDescription {
-  @Test("Debug string")
-  func debugString() {
+  @Test
+  func `Debug string`() {
     let grid = Grid(rows: [[1, 2, 3], [4, 5, 6], [7, 8, 9]])
     let expectation = "123\n456\n789"
     #expect(grid.description == expectation)
@@ -170,8 +170,8 @@ struct GridDescription {
 
 @Suite("Grid Equatable conformance")
 struct GridEquatable {
-  @Test("The same grid is equatable")
-  func equalGrids() {
+  @Test
+  func `The same grid is equatable`() {
     let grid1: Grid<Int> = Grid(rows: [
       [0, 1, 3],
       [2, 3, 4],
@@ -184,8 +184,8 @@ struct GridEquatable {
     #expect(grid1 == grid2)
   }
 
-  @Test("Differing grids are not equatable")
-  func unequalGrids() {
+  @Test
+  func `Differing grids are not equatable`() {
     let grid1: Grid<Int> = Grid(rows: [
       [0, 0, 3],
       [2, 0, 4],
@@ -206,8 +206,8 @@ struct GridMapGridTests {
     [4, 5, 6],
   ])
 
-  @Test("mapGrid preserves shape and applies transform")
-  func shapeAndTransform() {
+  @Test
+  func `mapGrid preserves shape and applies transform`() {
     let doubled = intGrid.mapGrid { $0 * 2 }
 
     #expect(doubled.width == intGrid.width)
@@ -218,8 +218,8 @@ struct GridMapGridTests {
     #expect(doubled.row(1) == [8, 10, 12])
   }
 
-  @Test("mapGrid supports changing element type")
-  func changeElementType() {
+  @Test
+  func `mapGrid supports changing element type`() {
     let charGrid = intGrid.mapGrid { Character("\($0)") }
 
     #expect(charGrid.width == intGrid.width)
@@ -229,8 +229,8 @@ struct GridMapGridTests {
     #expect(charGrid.row(1) == ["4", "5", "6"])
   }
 
-  @Test("mapGrid on 1x1 grid")
-  func singleElementGrid() {
+  @Test
+  func `mapGrid on 1x1 grid`() {
     let grid = Grid(rows: [[42]])
     let stringGrid = grid.mapGrid { "v\($0)" }
 
@@ -247,8 +247,8 @@ struct GridIterateMapTests {
     [3, 4],
   ])
 
-  @Test("iterateMap repeatedly applies the element transform")
-  func repeatedTransform() {
+  @Test
+  func `iterateMap repeatedly applies the element transform`() {
     let sequence = grid.iterateMap { $0 + 1 }
 
     let states = Array(sequence.prefix(3))
