@@ -8,10 +8,11 @@ import Foundation
 ///
 /// - Parameters:
 ///   - x: The value to reduce.
-///   - n: The modulus. Assumed to be non-zero.
-/// - Returns: The unique integer `r` such that `0 <= r < |n|` and
+///   - n: The modulus. Must be positive; the result is unspecified otherwise.
+/// - Returns: The unique integer `r` such that `0 <= r < n` and
 ///   `r ≡ x (mod n)`.
 @inlinable
 public func mod(_ x: Int, _ n: Int) -> Int {
-  ((x % n) + n) % n
+  let r = x % n
+  return r < 0 ? r + n : r
 }
